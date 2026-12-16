@@ -3,9 +3,225 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>سایت فروش قاطی پاتی</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     
+        <header>
+       
+        <div class="logo">
+            <a href="index.html">
+           <img src="images/logo-1.png" alt="header image" class="logo-img">
+           <br>
+            <span class="store-name">خوش آمدید</span>
+            </a>
+        </div>
+         
+          <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link ">🛖خانه</a> </li> 
+                <li><a href="products.html" class="nav-link active">محصولات</a> </li>
+                <li><a href="cart.html" class="nav-link ">سبد خرید</a> </li>
+                <li><a href="orders.html" class="nav-link ">سفارش های من</a> </li>
+            </ul>
+          </nav>
+          <div class="cart-icon-wrapper">
+            <a href="cart.html" aria-label="مشاهده سبد خرید" class="cart-link">
+                
+                <span id="cart-count">🛒2</span>
+            </a>
+
+          </div>
+
+    </header>
+
+    <main>
+
+
+        <section class="shop-toolbar">
+    
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="جستجو...">
+    </div>
+
+
+    <div class="category-filters">
+      <button class="btn-filter active" data-category="all">همه محصولات</button>
+      <button class="btn-filter" data-category="seakhs">سیخ ها</button>
+      <button class="btn-filter" data-category="home-item">لوازم خونگی</button>
+      <button class="btn-filter" data-category="entertainment">سرگرمی</button>
+    </div>
+  </section>
+
+     <section class="products-container">
+    <div class="product-grid">
+
+      <article class="product-card" data-id="1" data-category="home-item">
+                    <span class="badge-discount">تخفیف %19.99</span>
+                    <a href="product.html" class="product-link">
+                        <img src="images/product-1.jpg" alt="بالش های سفت سلطانی" class="product-img">
+                        <h3 class="product-name">بالش های با کیفیت سلطانی</h3>
+                    </a>    
+                    <p class="product-author">بالش های نرم و زیبا مناسب برای تزئینات و زیبایی خانه .در انواع طرح و اندازه های متفاوت و به شکل های متنوع</p>
+                    <div class="price-container">
+                        <span class="old-price">500.000 تومان</span>
+                        <span class="current-price">400.000 تومان</span>
+                    </div>
+                    <button class="btn btn-add-cart">افزودن به سبد</button>
+                </article>
+
+                <article class="product-card" data-id="2" data-category="seakhs">
+                    <span class="badge-discount">تخفیف %60</span>
+                    <a href="product.html" class="product-link">
+                        <img src="images/product-2.png" alt="سیخ حیگر" class="product-img">
+                        <h3 class="product-name">بسته ی 12 تایی سیخ مناسب جیگر</h3>
+                    </a>    
+                    <p class="product-author">سیخ های باریک و تیز مناب برای جیگر و چربی . .برای دریافت سایز های باریک تر و مناسب تر به صورت حضوری اقدام فرمایید</p>
+                    <div class="price-container">
+                        <span class="old-price">300.000 تومان</span>
+                        <span class="current-price">140.00 تومان</span>
+                    </div>
+                    <button class="btn btn-add-cart">افزودن به سبد</button>
+                </article>
+
+                <article class="product-card" data-id="3" data-category="entertainment">
+                    <span class="badge-discount">تخفیف %105</span>
+                    <a href="product.html" class="product-link">
+                        <img src="images/product-3.png" alt="گربه ای که پوست مونو کنده " class="product-img">
+                        <h3 class="product-name">گربه اصل ایرانی  محتاج به سرپناه</h3>
+                    </a>    
+                    <p class="product-author">گربه ی نژاد ایرانی مناسب برای هرکسی . فقط هر چه زود تر ببرید بهتر . گفته شود که هر کسی ببرتش مشمول دریافت وجه نقد میباشد</p>
+                    <div class="price-container">
+                        <span class="old-price">1.200.000 تومان</span>
+                        <span class="current-price">60.000- تومان</span>
+                    </div>
+                    <button class="btn btn-add-cart">افزودن به سبد</button>
+                </article>
+
+                <article class="product-card" data-id="4" data-category="home-item">
+                    <span class="badge-discount">به همراه هدیه ویژه</span>
+                    <a href="product.html" class="product-link">
+                        <img src="images/product-4.png" alt="مفت مفت" class="product-img">
+                        <h3 class="product-name">کرسی 4 نفره</h3>
+                    </a>    
+                    <p class="product-author">کرسی چهار نفر زیبا مناسب برای استراحت و صرف غذا . در کنار خرید کرسی قادر به دریافت لاهاف تزئینی و باکیفیت به صورت کاملا <b>رایگان</b> هستید</p>
+                    <div class="price-container">
+                        <span class="old-price">7.000.000 تومان</span>
+                        <span class="current-price">5.000.000 تومان</span>
+                    </div>
+                    <button class="btn btn-add-cart">افزودن به سبد</button>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="products-section">
+            <h2 class="section-title">اغلب بازدید می کنند</h2>
+            <div class="product-grid">
+
+                <article class="product-card" data-id="5" data-category="home-item">
+                    <a href="product.html" class="product-link">
+                        <img src="images/product-5.jpg" alt="لیوان چایی خوری" class="product-img">
+                        <h3 class="product-name">چای خوری </h3>
+                    </a>
+                    <p class="product-author">بسته های شش عددی لیوان های کمر باریک چای خوری برند نشکن</p>
+                    <div class="price-container">
+                        <span class="current-price">400.000 تومان</span>
+                    </div>
+                    <button class="btn btn-add-cart">افزودن به سبد</button>
+                </article>
+
+                <article class="product-card" data-id="6" data-category="home-item">
+                    <a href="product.html" class="product-link">
+                        <img src="images/product-6.jpg" alt="فرش نرم ابریشمی" class="product-img">
+                        <h3 class="product-name">تابلو فرش دست باف</h3>
+                    </a>
+                    <p class="product-author">تابلو فرش ابریشم با کیفیت به ابعاد 30 در 50 مناسب برای هرکی میخره</p>
+                    <div class="price-container">
+                        <span class="current-price">80.000.000 تومان</span>
+                    </div>
+                    <button class="btn btn-add-cart">افزودن به سبد</button>
+                </article>
+
+                <article class="product-card" data-id="7" data-category="seakhs">
+                    <a href="product.html" class="product-link">
+                        <img src="images/product-7.png" alt="چه کوبیده ای بشه" class="product-img">
+                        <h3 class="product-name">سیخ کوبیده</h3>
+                    </a>
+                    <p class="product-author">بسته های 10 عددی سیخ پهن کوبیده .نچسب و محکم . رنگ نمیگیره و نمیده</p>
+                    <div class="price-container">
+                        <span class="current-price">350.000 تومان</span>
+                    </div>
+                    <button class="btn btn-add-cart">افزودن به سبد</button>
+                </article>
+
+                <article class="product-card" data-id="8" data-category="entertainment">
+                    <a href="product.html" class="product-link">
+                        <img src="images/product-8.jpg" alt="رویال اصل" class="product-img">
+                        <h3 class="product-name">کارت بازی </h3>
+                    </a>
+                    <p class="product-author">بسته های 52 تایی  یک بار مصرف </p>
+                    <div class="price-container">
+                        <span class="current-price">500.000</span>
+                    </div>
+                    <button class="btn btn-add-cart">افزودن به سبد</button>
+                </article>
+
+
+
+    </div>
+  </section>
+
+
+
+
+    </main>
+
+     <section class="features-section">
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🏃‍♀️‍➡️</div>
+          <h3>ارسال سریع و رایگان</h3>
+          <p>برای سفارش‌های بالای 500 میلیون </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💣</div>
+          <h3>ضمانت اصالت کالا</h3>
+          <p>تضمین  نمیکنم . پای خودتون</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📞</div>
+          <h3>پشتیبانی : نمی کنیم</h3>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💵</div>
+          <h3>شرایط پرداخت</h3>
+          <p>پول گرفته شده پس داده نمی شود</p>
+        </div>
+      </div>
+    </section>
+
+  </main> 
+
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-info">
+        <p>تمامی حقوق این وب‌سایت متعلق به من است</p>
+        <p>طراح پروژه: مهرداد سیفی | شماره دانشجویی: 405521387</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/seifi-motehawer" target="_blank" rel="noopener noreferrer" class="github-link">
+           مشاهده پروفایل گیت‌هاب
+        </a>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+
 </body>
 </html>
