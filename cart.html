@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سبد خرید | قاطی پاتی</title>
+  <link rel="icon" href="images/logo-1.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+
+  <header>
+        <div class="logo">
+            <a href="index.html">
+           <img src="images/logo-1.png" alt="header image" class="logo-img">
+           <br>
+            <span class="store-name">خوش آمدید</span>
+            </a>
+        </div>
+          <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link ">🛖خانه</a> </li> 
+                <li><a href="products.html" class="nav-link ">محصولات</a> </li>
+                <li><a href="cart.html" class="nav-link active">سبد خرید</a> </li>
+                <li><a href="orders.html" class="nav-link ">سفارش های من</a> </li>
+            </ul>
+          </nav>
+          <div class="cart-icon-wrapper">
+            <a href="cart.html" aria-label="مشاهده سبد خرید" class="cart-link">
+                
+                <span id="cart-count">🛒2</span>
+            </a>
+
+          </div>
+
+    </header>
+
+  <main>
+
+
+    <section class="cart-section">
+      <div class="cart-layout">
+        
+
+        <div class="cart-items-wrapper">
+          <h2 class="cart-title">اقلام سبد خرید</h2>
+          
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>محصول</th>
+                <th> نام  </th>
+                <th>قیمت واحد</th>                
+                <th>تعداد</th>
+                <th>قیمت کل</th>
+                <th>حذف</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr class="cart-item" data-id="1">
+                <td class="cart-item-info">
+                  <img src="images/product-7.png" alt="چه کوبیده ای بشه" class="cart-item-img">
+                  <td>سیخ کوبیده</td>
+                </td>
+                <td>350.000 تومان</td>
+                <td>
+                  <input type="number" value="1" min="1" max="10" class="cart-qty-input">
+                </td>
+                <td class="item-total-price">350.000 تومان</td>
+                <td>
+                  <button class="btn-remove" aria-label="حذف محصول">🗑️</button>
+                </td>
+              </tr>
+
+            
+              <tr class="cart-item" data-id="2">
+                <td class="cart-item-info">
+                  <img src="images/product-5.jpg" alt="لیوان چایی خوری" class="cart-item-img">
+                  <td>چای خوری </td>
+                </td>
+                <td>400.000 تومان</td>
+                <td>
+                  <input type="number" value="1" min="1" max="10" class="cart-qty-input">
+                </td>
+                <td class="item-total-price">400.000 تومان</td>
+                <td>
+                  <button class="btn-remove" aria-label="حذف محصول">🗑️</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+
+        <div class="cart-sidebar">
+          
+
+          <div class="order-summary-box">
+            <h3>خلاصه سفارش</h3>
+            <div class="summary-row">
+              <span>مجموع قیمت کالاها:</span>
+              <span>750.000 تومان</span>
+            </div>
+            <div class="summary-row">
+              <span>هزینه ارسال:</span>
+              <span class="free-shipping">رایگان</span>
+            </div>
+            <div class="summary-row summary-total">
+              <span>مبلغ قابل پرداخت:</span>
+              <span class="total-price">750.000 تومان</span>
+            </div>
+          </div>
+
+          <form action="success.html" method="GET" class="checkout-form">
+            <h3>اطلاعات ارسال و پرداخت</h3>
+            
+            <div class="form-group">
+              <label for="fullname">نام و نام خانوادگی:</label>
+              <input type="text" id="fullname" name="fullname" required placeholder="مثال: قاسم فردوسی">
+            </div>
+
+            <div class="form-group">
+              <label for="phone">شماره تماس:</label>
+              <input type="tel" id="phone" name="phone" required placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+            </div>
+
+            <div class="form-group">
+              <label for="address">آدرس کامل تحویل:</label>
+              <textarea id="address" name="address" rows="3" required placeholder="تهران، خیابان..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>روش پرداخت:</label>
+              <div class="radio-group">
+                <label><input type="radio" name="payment" value="online" checked> پرداخت آنلاین درگاه بانک</label>
+                <label><input type="radio" name="payment" value="cod"> پرداخت در محل</label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">تکمیل و ثبت سفارش</button>
+          </form>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+ <footer>
+    <div class="footer-container">
+      <div class="footer-info">
+        <p>تمامی حقوق این وب‌سایت متعلق به من است</p>
+        <p>طراح پروژه: مهرداد سیفی | شماره دانشجویی: 405521387</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/seifi-motehawer" target="_blank" rel="noopener noreferrer" class="github-link">
+           مشاهده پروفایل گیت‌هاب
+        </a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
