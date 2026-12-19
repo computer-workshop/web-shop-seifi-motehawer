@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "title": "بالش‌های با کیفیت سلطانی",
+    "category": "home-item",
+    "categoryName": "لوازم خانگی",
+    "price": 400000,
+    "oldPrice": 500000,
+    "discount": "تخفیف ۱۹.۹۹٪",
+    "image": "images/product-1.jpg",
+    "description": "بالش‌های نرم و زیبا مناسب برای تزئینات و زیبایی خانه. در انواع طرح و اندازه‌های متفاوت و به شکل‌های متنوع.",
+    "isFeatured": true
+  },
+  {
+    "id": 2,
+    "title": "بسته ۱۲ تایی سیخ مناسب جیگر",
+    "category": "seakhs",
+    "categoryName": "سیخ‌ها",
+    "price": 140000,
+    "oldPrice": 300000,
+    "discount": "تخفیف ۶۰٪",
+    "image": "images/product-2.png",
+    "description": "سیخ‌های باریک و تیز مناسب برای جیگر و چربی. برای دریافت سایزهای باریک‌تر به صورت حضوری اقدام فرمایید.",
+    "isFeatured": true
+  },
+  {
+    "id": 3,
+    "title": "گربه اصل ایرانی محتاج به سرپناه",
+    "category": "entertainment",
+    "categoryName": "سرگرمی",
+    "price": -60000,
+    "oldPrice": 1200000,
+    "discount": "تخفیف ۱۰۵٪",
+    "image": "images/product-3.png",
+    "description": "گربه نژاد ایرانی مناسب برای هرکسی. فقط هرچه زودتر ببرید بهتر! تحویل‌گیرنده مشمول دریافت وجه نقد می‌باشد.",
+    "isFeatured": true
+  },
+  {
+    "id": 4,
+    "title": "کرسی ۴ نفره",
+    "category": "home-item",
+    "categoryName": "لوازم خانگی",
+    "price": 5000000,
+    "oldPrice": 7000000,
+    "discount": "به همراه هدیه ویژه",
+    "image": "images/product-4.png",
+    "description": "کرسی ۴ نفره زیبا مناسب برای استراحت و صرف غذا. به همراه لحاف تزئینی رایگان.",
+    "isFeatured": true
+  },
+  {
+    "id": 5,
+    "title": "چای خوری",
+    "category": "home-item",
+    "categoryName": "لوازم خانگی",
+    "price": 400000,
+    "oldPrice": null,
+    "discount": null,
+    "image": "images/product-5.jpg",
+    "description": "بسته‌های ۶ عددی لیوان‌های کمرباریک چای‌خوری برند نشکن.",
+    "isFeatured": false
+  },
+  {
+    "id": 6,
+    "title": "تابلو فرش دست‌باف",
+    "category": "home-item",
+    "categoryName": "لوازم خانگی",
+    "price": 80000000,
+    "oldPrice": null,
+    "discount": null,
+    "image": "images/product-6.jpg",
+    "description": "تابلو فرش ابریشم باکیفیت به ابعاد ۳۰ در ۵۰ مناسب برای هرکسی که می‌خرد.",
+    "isFeatured": false
+  },
+  {
+    "id": 7,
+    "title": "سیخ کوبیده",
+    "category": "seakhs",
+    "categoryName": "سیخ‌ها",
+    "price": 350000,
+    "oldPrice": null,
+    "discount": null,
+    "image": "images/product-7.png",
+    "description": "بسته‌های ۱۰ عددی سیخ پهن کوبیده. نچسب، محکم و بدون تغییر رنگ.",
+    "isFeatured": false
+  },
+  {
+    "id": 8,
+    "title": "کارت بازی",
+    "category": "entertainment",
+    "categoryName": "سرگرمی",
+    "price": 500000,
+    "oldPrice": null,
+    "discount": null,
+    "image": "images/product-8.jpg",
+    "description": "بسته‌های ۵۲ تایی یک‌بار مصرف رویال اصل.",
+    "isFeatured": false
+  }
+]
