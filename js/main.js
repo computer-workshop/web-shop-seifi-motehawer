@@ -1,3 +1,4 @@
+let allProducts = [];
 
 async function fetchProducts() {
   try {
@@ -64,4 +65,78 @@ async function renderProducts() {
   productGrid.innerHTML = displaypro.map(productscard).join('');
 }
 
-document.addEventListener('DOMContentLoaded', renderProducts);
+function renderProductList(productsToRender) {
+  const productGrid = document.querySelector('.product-grid');
+  if (!productGrid) return;
+
+  if (productsToRender.length === 0) {
+    productGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 30px; font-size: 1.1rem; color: #666;">هیچ محصولی با این مشخصات یافت نشد.</p>';
+    return;
+  }
+
+  productGrid.innerHTML = productsToRender.map(productscard).join('');
+}
+
+// ۲. راه اندازی فیلتر و جستجوی زنده
+function setupSearchAndFilter() {
+  const searchInput = document.querySelector('.search-input, #search-input, input[type="search"]');
+  const filterButtons = document.querySelectorAll('.ftn-filter, [data-category]');
+
+  let currentCategory = 'all';
+  let currentSearchQuery = '';
+
+  function applyFilters() {
+    let filtered = allProducts;
+
+    // فیلتر دسته‌بندی
+    if (currentCategory !== 'all') {
+      filtered = filtered.filter(p => p.category === currentCategory);
+    }
+
+    // فیلتر جستجو
+    if (currentSearchQuery.trim() !== '') {
+      const query = currentSearchQuery.trim().toLowerCase();
+      filtered = filtered.filter(p => 
+        p.title.toLowerCase().includes(query) || 
+        p.description.toLowerCase().includes(query)
+      );
+    }
+
+    renderProductList(filtered);
+  }
+
+  // رویداد تایپ در اینپوت جستجو
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      currentSearchQuery = e.target.value;
+      applyFilters();
+    });
+  }
+
+  // رویداد کلیک روی دکمه‌های فیلتر
+  if (filterButtons.length > 0) {
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.getAttribute('data-filter') || btn.getAttribute('data-category') || 'all';
+        applyFilters();
+      });
+    });
+  }
+}
+
+
+// اجرای برنامه و فعال‌سازی فیلترها و جستجو
+document.addEventListener('DOMContentLoaded', async () => {
+  allProducts = await fetchProducts();
+  const isProductsPage = window.location.pathname.includes('products.html');
+
+  if (isProductsPage) {
+    renderProductList(allProducts);
+    setupSearchAndFilter();
+  } else {
+    const featured = allProducts.filter(p => p.isFeatured);
+    renderProductList(featured);
+  }
+});
