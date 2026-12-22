@@ -77,10 +77,10 @@ function renderProductList(productsToRender) {
   productGrid.innerHTML = productsToRender.map(productscard).join('');
 }
 
-// ۲. راه اندازی فیلتر و جستجوی زنده
+
 function setupSearchAndFilter() {
-  const searchInput = document.querySelector('.search-input, #search-input, input[type="search"]');
-  const filterButtons = document.querySelectorAll('.ftn-filter, [data-category]');
+  const searchInput = document.querySelector('#search-input');
+  const filterButtons = document.querySelectorAll('.ftn-filter, button[data-category]');
 
   let currentCategory = 'all';
   let currentSearchQuery = '';
@@ -88,12 +88,11 @@ function setupSearchAndFilter() {
   function applyFilters() {
     let filtered = allProducts;
 
-    // فیلتر دسته‌بندی
+    
     if (currentCategory !== 'all') {
       filtered = filtered.filter(p => p.category === currentCategory);
     }
 
-    // فیلتر جستجو
     if (currentSearchQuery.trim() !== '') {
       const query = currentSearchQuery.trim().toLowerCase();
       filtered = filtered.filter(p => 
@@ -105,7 +104,7 @@ function setupSearchAndFilter() {
     renderProductList(filtered);
   }
 
-  // رویداد تایپ در اینپوت جستجو
+
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
       currentSearchQuery = e.target.value;
@@ -113,13 +112,14 @@ function setupSearchAndFilter() {
     });
   }
 
-  // رویداد کلیک روی دکمه‌های فیلتر
   if (filterButtons.length > 0) {
     filterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         filterButtons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        currentCategory = btn.getAttribute('data-filter') || btn.getAttribute('data-category') || 'all';
+        currentCategory = 
+        btn.getAttribute('data-category') ||
+        'all';
         applyFilters();
       });
     });
@@ -127,12 +127,155 @@ function setupSearchAndFilter() {
 }
 
 
-// اجرای برنامه و فعال‌سازی فیلترها و جستجو
+
+function getCart() {
+  const cart = localStorage.getItem('shopping_cart');
+  return cart ? JSON.parse(cart) : [];
+}
+
+
+function saveCart(cart) {
+  localStorage.setItem('shopping_cart', JSON.stringify(cart));
+  updateCartBadge();
+}
+
+
+function addToCart(productId) {
+  const cart = getCart();
+  const existingItem = cart.find(item => item.id === productId);
+
+  if (existingItem) {
+    existingItem.quantity += 1;
+  } else {
+    cart.push({ id: productId, quantity: 1 });
+  }
+
+  saveCart(cart);
+  alert('محصول با موفقیت به سبد خرید اضافه شد!');
+}
+
+
+function updateItemQuantity(productId, change) {
+  let cart = getCart();
+  const item = cart.find(i => i.id === productId);
+
+  if (item) {
+    item.quantity += change;
+    if (item.quantity <= 0) {
+      cart = cart.filter(i => i.id !== productId);
+    }
+  }
+
+  saveCart(cart);
+  renderCartPage();
+}
+
+
+function removeFromCart(productId) {
+  let cart = getCart();
+  cart = cart.filter(i => i.id !== productId);
+  saveCart(cart);
+  renderCartPage();
+}
+
+
+function updateCartBadge() {
+  const cartBadges = document.querySelectorAll('#cart-count');
+  const cart = getCart();
+  const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  cartBadges.forEach(badge => {
+    badge.textContent = totalCount.toLocaleString('fa-IR');
+  });
+}
+
+
+function renderCartPage() {
+  const cartTableBody = document.querySelector('.cart-table tbody');
+  const totalPriceElement = document.querySelector('#total-price');
+  const payablePriceElement = document.querySelector('.summary-total');
+
+  if (!cartTableBody) return;
+
+  const cart = getCart();
+
+  if (cart.length === 0) {
+    cartTableBody.innerHTML =` 
+      <tr>
+        <td colspan="5" style="text-align: center; padding: 30px;">سبد خرید شما خالی است.</td>
+      </tr>
+    `;
+    if (totalPriceElement) totalPriceElement.textContent = '۰ تومان';
+    if (payablePriceElement) payablePriceElement.textContent = '۰ تومان';
+    return;
+  }
+
+  let grandTotal = 0;
+
+  cartTableBody.innerHTML = cart.map(item => {
+    const product = allProducts.find(p => p.id === item.id);
+    if (!product) return '';
+
+    const itemTotal = product.price * item.quantity;
+    grandTotal += itemTotal;
+
+    return `
+      <tr>
+        <td style="display: flex; align-items: center; gap: 10px;">
+          <img src="${product.image}" alt="${product.title}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 6px;">
+          <span>${product.title}</span>
+        </td>
+        <td>${product.price.toLocaleString('fa-IR')} تومان</td>
+        <td>
+          <button onclick="updateItemQuantity(${product.id}, -1)" style="padding: 2px 8px; cursor: pointer;">-</button>
+          <span style="margin: 0 8px;">${item.quantity.toLocaleString('fa-IR')}</span>
+          <button onclick="updateItemQuantity(${product.id}, 1)" style="padding: 2px 8px; cursor: pointer;">+</button>
+        </td>
+        <td>${itemTotal.toLocaleString('fa-IR')} تومان</td>
+        <td>
+          <button onclick="removeFromCart(${product.id})" style="color: red; background: none; border: none; cursor: pointer;">حذف</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  if (totalPriceElement) {
+    totalPriceElement.textContent = `${grandTotal.toLocaleString('fa-IR')} تومان`;
+  }
+  if (payablePriceElement) {
+  payablePriceElement.textContent = `${grandTotal.toLocaleString('fa-IR')} تومان`;
+}
+}
+
+
+document.addEventListener('click', (e) => {
+  if (e.target.classList.contains('btn-add-cart')) {
+    e.preventDefault();
+    e.stopPropagation();
+    const productId = parseInt(e.target.getAttribute('data-id'), 10);
+    if (productId) {
+      addToCart(productId);
+    }
+  }
+});
+
+
+
+
+
 document.addEventListener('DOMContentLoaded', async () => {
   allProducts = await fetchProducts();
-  const isProductsPage = window.location.pathname.includes('products.html');
+  
 
-  if (isProductsPage) {
+  updateCartBadge();
+
+  const isProductsPage = window.location.pathname.includes('products.html');
+  const isCartPage = window.location.pathname.includes('cart.html');
+
+  if (isCartPage) {
+
+    renderCartPage();
+  } else if (isProductsPage) {
     renderProductList(allProducts);
     setupSearchAndFilter();
   } else {
