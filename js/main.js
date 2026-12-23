@@ -140,14 +140,15 @@ function saveCart(cart) {
 }
 
 
-function addToCart(productId) {
+function addToCart(productId, quantityToAdd=1) {
   const cart = getCart();
   const existingItem = cart.find(item => item.id === productId);
+  const count = parseInt(quantityToAdd, 10) || 1;
 
   if (existingItem) {
-    existingItem.quantity += 1;
+    existingItem.quantity += count;
   } else {
-    cart.push({ id: productId, quantity: 1 });
+    cart.push({ id: productId, quantity: count });
   }
 
   saveCart(cart);
@@ -253,27 +254,97 @@ document.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
     const productId = parseInt(e.target.getAttribute('data-id'), 10);
+    const quantityInput = document.querySelector('.quantity-input, #product-quantity, input[type="number"]');
+    let quantity = 1;
+
+     if (quantityInput && e.target.closest('.product-detail, .detail-container, main')) {
+      quantity = parseInt(quantityInput.value, 10) || 1;
+    }
+
     if (productId) {
-      addToCart(productId);
+      addToCart(productId, quantity);
     }
   }
 });
 
 
 
+function renderProductDetailPage() {
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const productId = parseInt(urlParams.get('id'), 10);
+
+  if (!productId) return;
+
+  const product = allProducts.find(p => p.id === productId);
+
+  if (!product) {
+    const detailContainer = document.querySelector('.product-detail, main');
+    if (detailContainer) {
+      detailContainer.innerHTML = '<p style="text-align: center; padding: 50px;">محصول مورد نظر یافت نشد.</p>';
+    }
+    return;
+  }
+
+
+  document.title = `${product.title} | فروشگاه اینترنتی`;
+
+  const imgElement = document.querySelector('.detail-img');
+  if (imgElement) {
+    imgElement.src = product.image;
+    imgElement.alt = product.title;
+  }
+
+
+  const titleElement = document.querySelector('.detail-title');
+  if (titleElement) {
+    titleElement.textContent = product.title;
+  }
+
+
+  const descElement = document.querySelector('.detail-description');
+  if (descElement) {
+    descElement.textContent = product.description;
+  }
+
+
+  const priceElement = document.querySelector('.current-price');
+  if (priceElement) {
+    priceElement.textContent = `${product.price.toLocaleString('fa-IR')} تومان`;
+  }
+
+
+  const oldPriceElement = document.querySelector('.old-price');
+  if (oldPriceElement) {
+    if (product.oldPrice) {
+      oldPriceElement.textContent = `${product.oldPrice.toLocaleString('fa-IR')} تومان`;
+      oldPriceElement.style.display = 'inline';
+    } else {
+      oldPriceElement.style.display = 'none';
+    }
+  }
+
+
+  const addToCartBtn = document.querySelector('.btn-primary, #add-to-cart-btn');
+  if (addToCartBtn) {
+    addToCartBtn.setAttribute('data-id', product.id);
+    addToCartBtn.classList.add('btn-add-cart');
+  }
+}
+
 
 
 document.addEventListener('DOMContentLoaded', async () => {
   allProducts = await fetchProducts();
-  
-
   updateCartBadge();
 
   const isProductsPage = window.location.pathname.includes('products.html');
   const isCartPage = window.location.pathname.includes('cart.html');
+  const isDetailPage = window.location.pathname.includes('product.html');
 
-  if (isCartPage) {
-
+  if (isDetailPage) {
+    renderProductDetailPage();
+  } else if (isCartPage) {
     renderCartPage();
   } else if (isProductsPage) {
     renderProductList(allProducts);
