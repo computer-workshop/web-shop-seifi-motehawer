@@ -330,6 +330,23 @@ function renderProductDetailPage() {
     addToCartBtn.setAttribute('data-id', product.id);
     addToCartBtn.classList.add('btn-add-cart');
   }
+
+
+  const relatedContainer = document.querySelector('.related-products .product-grid');
+  if (relatedContainer) {
+
+    let relatedProducts = allProducts.filter(p => p.category === product.category && p.id !== product.id);
+    
+    if (relatedProducts.length < 3) {
+      const otherProducts = allProducts.filter(p => p.id !== product.id && !relatedProducts.includes(p));
+      relatedProducts = [...relatedProducts, ...otherProducts].slice(0, 3);
+    } else {
+      relatedProducts = relatedProducts.slice(0, 3);
+    }
+
+    relatedContainer.innerHTML = relatedProducts.map(productscard).join('');
+  }
+
 }
 
 
