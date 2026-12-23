@@ -334,6 +334,29 @@ function renderProductDetailPage() {
 
 
 
+function setupCheckout() {
+  const checkoutBtn = document.querySelector('#checkout-btn');
+  
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const cart = getCart();
+
+      if (cart.length === 0) {
+        alert('سبد خرید شما خالی است!');
+        return;
+      }
+
+      localStorage.removeItem('shopping_cart');
+      updateCartBadge();
+
+      window.location.href = 'success.html';
+    });
+  }
+}
+
+
+
 document.addEventListener('DOMContentLoaded', async () => {
   allProducts = await fetchProducts();
   updateCartBadge();
@@ -346,6 +369,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderProductDetailPage();
   } else if (isCartPage) {
     renderCartPage();
+    setupCheckout(); 
   } else if (isProductsPage) {
     renderProductList(allProducts);
     setupSearchAndFilter();
