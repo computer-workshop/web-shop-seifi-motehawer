@@ -16,7 +16,7 @@
 
 * {
   margin: 0;
-  padding: 10px;
+  padding: 3px;
   box-sizing: border-box;
 }
 
@@ -140,8 +140,8 @@ header {
   position: absolute;
   top: -6px;
   left: -10px;
-  background-color: var(--secondary-color);
-  color: #e6e200ec;
+  background-color: rgba(0, 119, 255, 0);
+  color: #00ff22ec;
   font-size: 2rem;
   font-weight: bold;
   padding: 2px 6px;
@@ -952,3 +952,82 @@ footer {
   margin-bottom: 1.5rem;
 }
 
+/* ==========================================
+   استایل منوی همبرگری برای صفحه‌نمایش‌های کوچک
+   ========================================== */
+
+/* دکمه همبرگری در دسکتاپ مخفی است */
+.hamburger-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: 30px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1000;
+    margin: 0 10px;
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #333;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+/* media query برای موبایل و تبلت */
+@media (max-width: 768px) {
+  .hamburger-btn {
+    display: flex; /* نمایش دکمه در موبایل */
+  }
+
+  /* منوی اصلی در موبایل به صورت کشویی از بالا یا کنار باز می‌شود */
+  .nav-menu, nav ul {
+    position: fixed;
+    top: 60px; /* ارتفاع هدر */
+    right: -100%; /* مخفی خارج از صفحه */
+    width: 250px;
+    height: calc(100vh - 60px);
+    background-color: #ffffff;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    box-shadow: -2px 5px 10px rgba(0,0,0,0.1);
+    transition: right 0.3s ease-in-out;
+    z-index: 1000;
+  }
+
+  .nav-menu.active, nav ul.active {
+    right: 0;
+  }
+
+  .hamburger-btn.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  .hamburger-btn.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger-btn.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+  }
+}
+
+.btn-danger{
+ color:rgb(255, 255, 255);
+ background-color: #ff0000;
+ border-radius:30%;
+ width:90px;
+ border:none;
+ cursor:pointer;
+}
+
+.btn-danger:hover {
+  background-color: #640303;
+  transform: translateY(-2px);
+}
