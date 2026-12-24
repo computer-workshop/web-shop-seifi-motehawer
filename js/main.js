@@ -373,6 +373,125 @@ function setupCheckout() {
 }
 
 
+// ==========================================
+// مدیریت سفارش‌ها و صفحه سفارش‌های من (orders.html)
+// ==========================================
+
+// دریافت لیست سفارش‌ها از localStorage
+function getOrders() {
+  const orders = localStorage.getItem('my_orders');
+  return orders ? JSON.parse(orders) : [];
+}
+
+// ذخیره یک سفارش جدید در localStorage
+function saveOrder(newOrder) {
+  const orders = getOrders();
+  orders.unshift(newOrder); // افزودن سفارش جدید به ابتدای لیست
+  localStorage.setItem('my_orders', JSON.stringify(orders));
+}
+
+// به‌روزرسانی تابع ثبت سفارش جهت ذخیره سابقه خرید
+function setupCheckout() {
+  const checkoutBtn = document.querySelector(' #checkout-btn');
+  
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const cart = getCart();
+
+      if (cart.length === 0) {
+        alert('سبد خرید شما خالی است!');
+        return;
+      }
+
+      // ۱. استخراج مشخصات و قیمت کل برای ثبت سفارش
+      let grandTotal = 0;
+      const orderItems = cart.map(item => {
+        const product = allProducts.find(p => p.id === item.id);
+        const price = product ? product.price : 0;
+        const title = product ? product.title : 'محصول';
+        grandTotal += price * item.quantity;
+        return {
+          id: item.id,
+          title: title,
+          quantity: item.quantity,
+          price: price
+        };
+      });
+
+      // ۲. ساخت شیء سفارش جدید
+      const newOrder = {
+        id: 'ORD-' + Math.floor(100000 + Math.random() * 900000),
+        date: new Date().toLocaleDateString('fa-IR'),
+        items: orderItems,
+        totalPrice: grandTotal,
+        status: 'تکمیل‌شده'
+      };
+
+      // ۳. ذخیره در localStorage
+      saveOrder(newOrder);
+
+      // ۴. پاک‌سازی سبد خرید
+      localStorage.removeItem('shopping_cart');
+      updateCartBadge();
+
+      // ۵. انتقال به صفحه موفقیت
+      window.location.href = 'success.html';
+    });
+  }
+}
+
+// رندر پویا در صفحه سفارش‌های من (orders.html)
+function renderOrdersPage() {
+  const ordersTableBody = document.querySelector('.orders-table tbody, #orders-list');
+  if (!ordersTableBody) return;
+
+  const orders = getOrders();
+
+  if (orders.length === 0) {
+    ordersTableBody.innerHTML = `
+      <tr>
+        <td colspan="5" style="text-align: center; padding: 30px; color: #666;">
+          شما هنوز هیچ سفارشی ثبت نکرده‌اید.
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  ordersTableBody.innerHTML = orders.map(order => {
+    const itemsSummary = order.items.map(i => `${i.title} (${i.quantity.toLocaleString('fa-IR')} عدد)`).join('، ');
+    
+    return `
+      <tr>
+        <td><strong>#${order.id}</strong></td>
+        <td>${order.date}</td>
+        <td>${itemsSummary}</td>
+        <td>${order.totalPrice.toLocaleString('fa-IR')} تومان</td>
+        <td><span style="color: #27ae60; font-weight: bold;">${order.status}</span></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function clearOrders() {
+  const confirmDelete = confirm('آیا مطمئن هستید که می‌خواهید تمام سفارش‌ها را حذف کنید؟');
+
+  if (confirmDelete) {
+    localStorage.removeItem('my_orders');
+    renderOrdersPage();
+    alert('تمام سفارش‌ها حذف شدند.');
+  }
+}
+
+function setupClearOrders() {
+  const clearBtn = document.querySelector('#clear-orders-btn');
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', clearOrders);
+  }
+}
+
 
 document.addEventListener('DOMContentLoaded', async () => {
   allProducts = await fetchProducts();
@@ -381,12 +500,18 @@ document.addEventListener('DOMContentLoaded', async () => {
   const isProductsPage = window.location.pathname.includes('products.html');
   const isCartPage = window.location.pathname.includes('cart.html');
   const isDetailPage = window.location.pathname.includes('product.html');
+  const isOrdersPage = window.location.pathname.includes('orders.html');
 
   if (isDetailPage) {
     renderProductDetailPage();
   } else if (isCartPage) {
     renderCartPage();
-    setupCheckout(); 
+    setupCheckout();
+  } else if (isOrdersPage) {
+    renderOrdersPage(); // رندر لیست سفارش‌ها
+    renderOrdersPage();
+    setupClearOrders();
+
   } else if (isProductsPage) {
     renderProductList(allProducts);
     setupSearchAndFilter();
