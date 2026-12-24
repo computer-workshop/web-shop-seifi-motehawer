@@ -224,8 +224,8 @@ function renderCartPage() {
       <tr>
         <td style="display: flex; align-items: center; gap: 10px;">
           <img src="${product.image}" alt="${product.title}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 6px;">
-          <span>${product.title}</span>
-        </td>
+        </td>  
+        <td><span>${product.title}</span></td>
         <td>${product.price.toLocaleString('fa-IR')} تومان</td>
         <td>
           <button onclick="updateItemQuantity(${product.id}, -1)" style="padding: 2px 8px; cursor: pointer;">-</button>
@@ -493,9 +493,30 @@ function setupClearOrders() {
 }
 
 
+function setupHamburgerMenu() {
+  const hamburgerBtn = document.getElementById('hamburger-btn');
+  const navMenu = document.querySelector('.nav-menu, nav ul');
+
+  if (hamburgerBtn && navMenu) {
+    hamburgerBtn.addEventListener('click', () => {
+      hamburgerBtn.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!hamburgerBtn.contains(e.target) && !navMenu.contains(e.target)) {
+        hamburgerBtn.classList.remove('active');
+        navMenu.classList.remove('active');
+      }
+    });
+  }
+}
+
+
 document.addEventListener('DOMContentLoaded', async () => {
   allProducts = await fetchProducts();
   updateCartBadge();
+    setupHamburgerMenu();
 
   const isProductsPage = window.location.pathname.includes('products.html');
   const isCartPage = window.location.pathname.includes('cart.html');
@@ -508,7 +529,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderCartPage();
     setupCheckout();
   } else if (isOrdersPage) {
-    renderOrdersPage(); // رندر لیست سفارش‌ها
+    renderOrdersPage(); 
     renderOrdersPage();
     setupClearOrders();
 
